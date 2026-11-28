@@ -111,13 +111,19 @@ main{grid-column:2;max-width:none;margin:0;padding:24px 0 0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<link rel="manifest" href="docs.webmanifest">
-<link rel="icon" type="image/png" href="docs-192.png">
-<link rel="apple-touch-icon" href="docs-apple.png">
-<meta name="apple-mobile-web-app-title" content="My Docs">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" type="image/png" href="app-192.png">
+<link rel="apple-touch-icon" href="app-apple.png">
+<meta name="apple-mobile-web-app-title" content="Checklists">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<style>[hidden]{display:none!important}.inst{flex-basis:100%;margin:0;font-size:14px;font-weight:700;color:var(--muted)}a.btn{display:inline-flex;align-items:center;text-decoration:none}</style>
+<style>[hidden]{display:none!important}.inst{flex-basis:100%;margin:0;font-size:14px;font-weight:700;color:var(--muted)}a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.homelink{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 12px;padding:0 16px 0 10px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--ink);font:800 14px Nunito,system-ui,sans-serif;text-decoration:none}
+.homelink svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.homelink:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .homelink{background:rgba(255,255,255,.12)}}
+:root[data-theme=dark] .homelink{background:rgba(255,255,255,.12)}
+@media print{.homelink{display:none}}</style>
 </head>
 <body>
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -139,6 +145,7 @@ main{grid-column:2;max-width:none;margin:0;padding:24px 0 0}
 <div class="page">
 <header class="hero" id="hero">
   <div class="ttl">
+    <a class="homelink" href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>All checklists</a>
     <h1>My document checklist</h1>
     <p class="sub" id="sub">Three ticks and each paper stamps itself ready.</p>
   </div>
