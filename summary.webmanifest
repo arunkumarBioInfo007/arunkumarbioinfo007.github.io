@@ -1,0 +1,29 @@
+{
+  "id": "summary.html",
+  "name": "My Documents Summary",
+  "short_name": "My Summary",
+  "description": "Read-only summary of both checklists.",
+  "start_url": "summary.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbfaf6",
+  "theme_color": "#bcd3ff",
+  "icons": [
+    {
+      "src": "summary-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "summary-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "summary-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

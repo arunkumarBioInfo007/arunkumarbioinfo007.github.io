@@ -1,5 +1,5 @@
-const CACHE='checklists-v1';
-const CORE=['./','./index.html','./docs.html','./certs.html','./docs.webmanifest','./certs.webmanifest','./docs-192.png','./docs-512.png','./docs-maskable.png','./docs-apple.png','./certs-192.png','./certs-512.png','./certs-maskable.png','./certs-apple.png'];
+const CACHE='checklists-v2';
+const CORE=['./','./index.html','./docs.html','./certs.html','./docs.webmanifest','./certs.webmanifest','./docs-192.png','./docs-512.png','./docs-maskable.png','./docs-apple.png','./certs-192.png','./certs-512.png','./certs-maskable.png','./certs-apple.png','./summary.html','./summary.webmanifest','./summary-192.png','./summary-512.png','./summary-maskable.png','./summary-apple.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('checklists-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
