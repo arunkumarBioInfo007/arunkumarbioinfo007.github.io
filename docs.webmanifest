@@ -1,0 +1,29 @@
+{
+  "id": "docs.html",
+  "name": "My Document Checklist",
+  "short_name": "My Docs",
+  "description": "Pink checklist for attestation, identity, medical and conduct papers.",
+  "start_url": "docs.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff0f5",
+  "theme_color": "#ffb8cf",
+  "icons": [
+    {
+      "src": "docs-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "docs-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "docs-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

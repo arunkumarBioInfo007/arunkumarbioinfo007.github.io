@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffb8cf">
+<title>My Document Checklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap">
+<style>
+/* VOICE everyday and sweet: a personal stationery checklist for a set of official papers
+   IDEA a pink document folder: every paper is a tabbed file card that earns a gold Ready seal, like the seals it needs
+   PICTURE pink band with an original mascot holding a clipboard, and five rings that fill up and turn into gold seals
+   COLOUR blush ground, rose band and ticks, deep plum ink, gold seals, a touch of lavender; berry night in dark
+   TYPE Fredoka for titles and seals, Nunito for text
+   LAYOUT phone: band (title, mascot, rings) then one column of cards; desktop: sticky pink panel left, cards right */
+:root{--bg:#fff0f5;--ink:#46162f;--muted:#86506c;--card:#fff;--line:#f3c2d4;--soft:#ffe4ed;--rose:#d6336c;--rose2:#ff7aa5;--tick:#fff;--b1:#ffcadb;--b2:#ff9fbf;--halo:#ffe7f0;--ring:#46162f;--slot:rgba(255,255,255,.5);--gold:#f2b544;--gold2:#ffd673;--goldline:#dfa437;--sink:#5a1e3d;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#210e1a;--ink:#ffe8f1;--muted:#dba8c1;--card:#311427;--line:#5c2946;--soft:#45192f;--rose:#ff7eaa;--rose2:#ff9cbd;--tick:#2a0e1f;--b1:#5e1d45;--b2:#3c1131;--halo:#6b2752;--ring:#ffe8f1;--slot:rgba(255,255,255,.08);color-scheme:dark}}
+:root[data-theme=dark]{--bg:#210e1a;--ink:#ffe8f1;--muted:#dba8c1;--card:#311427;--line:#5c2946;--soft:#45192f;--rose:#ff7eaa;--rose2:#ff9cbd;--tick:#2a0e1f;--b1:#5e1d45;--b2:#3c1131;--halo:#6b2752;--ring:#ffe8f1;--slot:rgba(255,255,255,.08);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,.f{font-family:Fredoka,"Baloo 2",Nunito,system-ui,sans-serif;font-weight:600}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+.hero{position:relative;z-index:1;background:linear-gradient(165deg,var(--b1),var(--b2));padding:22px max(16px,5vw) 22px;display:grid;grid-template-columns:minmax(0,1fr) clamp(118px,33vw,170px);grid-template-areas:"t m" "p p" "s s";column-gap:14px}
+.hero::after{content:"";position:absolute;left:0;right:0;top:100%;height:12px;background:radial-gradient(circle at 12px 0,var(--b2) 11.5px,transparent 12.5px) 0 0/24px 12px repeat-x}
+.ttl{grid-area:t;align-self:center}
+h1{font-size:clamp(28px,7.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;font-weight:700;max-width:30ch}
+.mascot{grid-area:m;width:100%;height:auto;align-self:center;overflow:visible}
+.mascot .m-yay{display:none}
+.alldone .mascot .m-yay{display:inline}
+.alldone .mascot .m-norm{display:none}
+.prog{grid-area:p;margin-top:18px}
+.rings{display:flex;flex-wrap:wrap;gap:8px}
+.sl{position:relative;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:none;color:var(--ink);cursor:pointer}
+.sl>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.sl .bg{fill:var(--slot);stroke:var(--ring);stroke-opacity:.32;stroke-width:2.5;stroke-dasharray:3.5 4}
+.sl .arc{fill:none;stroke:var(--rose);stroke-width:3.5;stroke-linecap:round;transition:stroke-dasharray .35s ease}
+.sl .ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sl .g{opacity:0;transform:scale(.4);transition:opacity .3s,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.sl.ok .g{opacity:1;transform:rotate(-10deg)}
+.sl.ok .e{opacity:0}
+.sl:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.count{margin:12px 0 0;font-size:21px;line-height:1.2}
+.status{grid-area:s;display:flex;align-items:center;gap:7px;margin:10px 0 0;font-size:14px;font-weight:700}
+.status svg{width:17px;height:17px;flex:none;fill:var(--rose)}
+.status[data-m=saving] svg,.status[data-m=loading] svg{fill:var(--gold)}
+main{max-width:640px;margin:0 auto;padding:48px max(16px,5vw) 6px;display:grid;gap:40px}
+.card{position:relative;background:var(--card);border:2px solid var(--line);border-radius:0 22px 22px 22px;padding:14px 14px 16px;scroll-margin-top:86px;transition:border-color .3s}
+.tab{position:absolute;left:-2px;bottom:100%;max-width:calc(100% - 40px);padding:6px 14px 2px;background:var(--card);border:2px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;font-size:14px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .3s}
+.hd{display:flex;align-items:center;gap:12px;margin:4px 2px 12px}
+.ico{flex:none;width:46px;height:46px;border-radius:15px;background:var(--soft);display:grid;place-items:center;color:var(--rose)}
+.ico svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h2{margin:0;font-size:21px;line-height:1.15}
+.steps{display:grid;gap:6px}
+.step{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-radius:15px;font-size:17px;font-weight:700;cursor:pointer;transition:background-color .15s}
+.step input{position:absolute;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+.box{flex:none;display:grid;place-items:center;width:28px;height:28px;border:2px solid var(--rose2);border-radius:9px;background:var(--card);transition:background-color .15s,border-color .15s}
+.box svg{width:18px;height:18px;fill:none;stroke:var(--tick);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transform:scale(.4);transition:opacity .15s,transform .2s}
+.step.on{background:var(--soft)}
+.step.on .box{background:var(--rose);border-color:var(--rose)}
+.step.on .box svg{opacity:1;transform:none}
+.step input:focus-visible+.box{outline:3px solid var(--rose);outline-offset:3px}
+@media (hover:hover){.step:not(.auto):hover{background:var(--soft)}}
+.ready{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:12px;border-top:2px dashed var(--line);transition:border-color .3s}
+.ready .step{flex:1;cursor:default;padding-right:4px}
+.auto .box{border-style:dashed;border-color:var(--muted)}
+.t1{display:block;font-size:18px;line-height:1.2}
+.t2{display:block;margin-top:2px;font-size:14px;font-weight:600;line-height:1.3;color:var(--muted)}
+.seal{position:relative;flex:none;width:66px;height:66px}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ph circle{fill:none;stroke:var(--line);stroke-width:2.5;stroke-dasharray:5 5}
+.ph text{font:700 16px Fredoka,Nunito,sans-serif;fill:var(--muted)}
+.gs{opacity:0}
+.card.done{border-color:var(--goldline)}
+.card.done .tab{border-color:var(--goldline)}
+.card.done .ready{border-top-color:var(--goldline)}
+.card.done .auto .box{background:var(--gold);border:2px solid var(--goldline)}
+.card.done .auto .box svg{stroke:var(--sink);opacity:1;transform:none}
+.card.done .ph{opacity:0}
+.card.done .gs{opacity:1;transform:rotate(-12deg)}
+.card.stamp .gs{animation:stamp .55s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes stamp{0%{opacity:0;transform:scale(2.1) rotate(-38deg)}55%{opacity:1;transform:scale(.9) rotate(-8deg)}100%{opacity:1;transform:rotate(-12deg)}}
+.note{display:flex;align-items:center;gap:8px;margin-top:12px;padding:0 12px;border:1.5px solid var(--line);border-radius:15px;background:var(--bg)}
+.note:focus-within{border-color:var(--rose)}
+.note svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note input{flex:1;width:100%;height:46px;border:0;outline:0;background:transparent;color:var(--ink);font:600 16px Nunito,system-ui,sans-serif}
+.note input::placeholder{color:var(--muted);opacity:1}
+.foot{max-width:640px;margin:0 auto;padding:30px max(16px,5vw) 44px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.btn{min-height:44px;padding:0 20px;border:2px solid var(--rose2);border-radius:999px;background:var(--card);color:var(--ink);font:800 15px Nunito,system-ui,sans-serif;cursor:pointer}
+.btn.arm{background:var(--rose);border-color:var(--rose);color:var(--tick)}
+.btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.mini{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:12px;padding:10px max(16px,5vw);background:var(--b1);border-bottom:2px solid var(--line);font-size:16px;transform:translateY(-110%);transition:transform .25s ease}
+.mini.on{transform:none}
+.dots{display:flex;gap:6px}
+.dots i{width:18px;height:18px;border:2px dashed var(--muted);border-radius:50%}
+.dots i.ok{border:2px solid var(--goldline);background:var(--gold)}
+.party{position:fixed;inset:0;z-index:9;overflow:hidden;pointer-events:none}
+.party i{position:absolute;top:-28px;display:block;animation:fall 2.3s cubic-bezier(.3,.6,.5,1) forwards}
+.party svg{display:block;width:100%;height:100%;fill:currentColor;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+@keyframes fall{to{transform:translate(var(--dx),108vh) rotate(var(--rot))}}
+@media (min-width:900px){
+.page{display:grid;grid-template-columns:minmax(0,360px) minmax(0,600px);justify-content:center;column-gap:44px;padding:36px 32px 0;align-items:start}
+.hero{position:sticky;top:28px;grid-row:1/3;grid-template-columns:minmax(0,1fr);grid-template-areas:"m" "t" "p" "s";border-radius:32px;padding:30px 28px}
+.hero::after,.mini{display:none}
+.mascot{width:210px;justify-self:center;margin-bottom:16px}
+main{grid-column:2;max-width:none;margin:0;padding:24px 0 0}
+.foot{grid-column:2;max-width:none;margin:0;padding:30px 0 48px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="manifest" href="docs.webmanifest">
+<link rel="icon" type="image/png" href="docs-192.png">
+<link rel="apple-touch-icon" href="docs-apple.png">
+<meta name="apple-mobile-web-app-title" content="My Docs">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>[hidden]{display:none!important}.inst{flex-basis:100%;margin:0;font-size:14px;font-weight:700;color:var(--muted)}</style>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+<defs><path id="scal" d="M32 4.6A4.76 4.76 0 0 1 41.37 6.25A4.76 4.76 0 0 1 49.61 11.01A4.76 4.76 0 0 1 55.73 18.3A4.76 4.76 0 0 1 58.98 27.24A4.76 4.76 0 0 1 58.98 36.76A4.76 4.76 0 0 1 55.73 45.7A4.76 4.76 0 0 1 49.61 52.99A4.76 4.76 0 0 1 41.37 57.75A4.76 4.76 0 0 1 32 59.4A4.76 4.76 0 0 1 22.63 57.75A4.76 4.76 0 0 1 14.39 52.99A4.76 4.76 0 0 1 8.27 45.7A4.76 4.76 0 0 1 5.02 36.76A4.76 4.76 0 0 1 5.02 27.24A4.76 4.76 0 0 1 8.27 18.3A4.76 4.76 0 0 1 14.39 11.01A4.76 4.76 0 0 1 22.63 6.25A4.76 4.76 0 0 1 32 4.6Z"/></defs>
+<symbol id="i-form" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M9.5 11h6M9.5 14h6M9.5 17h3.5"/></symbol>
+<symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><circle cx="8.5" cy="11" r="2"/><path d="M5.8 16c.6-1.5 1.6-2.2 2.7-2.2s2.1.7 2.7 2.2"/><path d="M14 10h4M14 13.5h4"/></symbol>
+<symbol id="i-med" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-9.9A4.1 4.1 0 0 1 12 7.8a4.1 4.1 0 0 1 7.5 2.3C19.5 15.6 12 20 12 20z"/><path d="M12 10.6v5M9.5 13.1h5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.8"/><path d="M8.6 14.4 7.4 21l4.6-2.3 4.6 2.3-1.2-6.6"/><path d="m12 6.6.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2-1.5-1.4 2-.3z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.2L15.2 5.6a2.1 2.1 0 0 1 3 3L8 18.8z"/><path d="M13.6 7.2l3 3"/></symbol>
+<symbol id="tw" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0Q1 1 0 10Q-1 1-10 0Q-1-1 0-10Z"/></symbol>
+<symbol id="ht" viewBox="0 0 24 24"><path d="M12 21s-8-4.8-8-10.7A4.4 4.4 0 0 1 12 7.7a4.4 4.4 0 0 1 8 2.6C20 16.2 12 21 12 21z"/></symbol>
+<symbol id="st5" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.9 6.45.75-4.8 4.45 1.3 6.4L12 17.1l-5.7 3.2 1.3-6.4-4.8-4.45 6.45-.75z"/></symbol>
+<symbol id="seal" viewBox="0 0 64 64"><use href="#scal" fill="var(--gold)"/><circle cx="32" cy="32" r="23" fill="var(--gold2)"/><circle cx="32" cy="32" r="20" fill="none" stroke="var(--sink)" stroke-opacity=".5" stroke-width="1.2" stroke-dasharray="1.6 2.4"/><text x="32" y="35.5" text-anchor="middle" font-family="Fredoka,Nunito,sans-serif" font-weight="700" font-size="11" letter-spacing=".6" fill="var(--sink)">READY</text><use href="#ht" x="27.5" y="38.5" width="9" height="9" fill="#e23d78"/></symbol>
+<symbol id="sealmini" viewBox="0 0 64 64"><use href="#scal" fill="var(--gold)"/><circle cx="32" cy="32" r="22" fill="var(--gold2)"/><path d="M21 33l7.5 7.5L44 25" fill="none" stroke="var(--sink)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<div class="mini" id="mini" aria-hidden="true"><span class="dots" id="dots"></span><b class="f" id="mt">0 of 5 ready</b></div>
+
+<div class="page">
+<header class="hero" id="hero">
+  <div class="ttl">
+    <h1>My document checklist</h1>
+    <p class="sub" id="sub">Three ticks and each paper stamps itself ready.</p>
+  </div>
+  <svg class="mascot" viewBox="-8 -8 216 216" role="img" aria-label="Cartoon girl with a braid holding a pink checklist">
+    <defs><clipPath id="mclip"><circle cx="100" cy="100" r="92"/></clipPath></defs>
+    <circle cx="100" cy="100" r="92" fill="var(--halo)"/>
+    <g clip-path="url(#mclip)">
+      <use href="#tw" x="22" y="48" width="18" height="18" fill="#f2b544"/>
+      <use href="#tw" x="158" y="30" width="13" height="13" fill="#f2b544"/>
+      <use href="#ht" x="158" y="104" width="17" height="17" fill="#ff8fb3"/>
+      <use href="#ht" x="24" y="98" width="12" height="12" fill="#c9a7f2"/>
+      <circle cx="100" cy="80" r="45" fill="#33192a"/>
+      <circle cx="139" cy="92" r="7.5" fill="#e3a57e"/>
+      <circle cx="139.6" cy="100.5" r="2.6" fill="#f2b544"/>
+      <rect x="91" y="110" width="18" height="34" rx="7" fill="#dc9c75"/>
+      <path d="M42 214C42 170 68 140 100 140s58 30 58 74z" fill="#ee5a8e"/>
+      <path d="M128 146c18 10 30 32 30 68h-18c0-30-4-52-12-68z" fill="#d8467b"/>
+      <path d="M100 141c-5 13-20 13-22 0zM100 141c5 13 20 13 22 0z" fill="#fff"/>
+      <circle cx="100" cy="84" r="40" fill="#efbd94"/>
+      <g class="m-norm">
+        <ellipse cx="85" cy="90" rx="6.5" ry="8.5" fill="#2b1222"/>
+        <ellipse cx="115" cy="90" rx="6.5" ry="8.5" fill="#2b1222"/>
+        <circle cx="87.6" cy="86.4" r="2.6" fill="#fff"/>
+        <circle cx="117.6" cy="86.4" r="2.6" fill="#fff"/>
+        <circle cx="83" cy="94" r="1.2" fill="#fff"/>
+        <circle cx="113" cy="94" r="1.2" fill="#fff"/>
+        <path d="M79 83.6l-3.4-2.3M121 83.6l3.4-2.3" stroke="#2b1222" stroke-width="2" stroke-linecap="round"/>
+        <path d="M94 106q6 6 12 0" fill="none" stroke="#9c2f55" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g class="m-yay">
+        <path d="M78 92q7-8 14 0M108 92q7-8 14 0" fill="none" stroke="#2b1222" stroke-width="3" stroke-linecap="round"/>
+        <path d="M92 104q8 12 16 0z" fill="#b83a62"/>
+      </g>
+      <path d="M79 75q6-4 12-1M109 74q6-3 12 1" fill="none" stroke="#33192a" stroke-width="2.4" stroke-linecap="round"/>
+      <ellipse cx="73.5" cy="101" rx="7.5" ry="4.4" fill="#ff8fae" opacity=".8"/>
+      <ellipse cx="126.5" cy="101" rx="7.5" ry="4.4" fill="#ff8fae" opacity=".8"/>
+      <path d="M98.4 97.5q1.6 1.8 3.2 0" fill="none" stroke="#c98463" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M58 88C55 58 75 40 100 40c26 0 44 18 42 48-3-11-9-19-19-23-7 9-22 12-36 5-8 9-18 14-29 18z" fill="#33192a"/>
+      <path d="M80 50c9-5 25-6 36-1" fill="none" stroke="#5d3149" stroke-width="4" stroke-linecap="round"/>
+      <path d="M58 84c-6 18-4 34 4 44l11-3c-6-10-8-24-5-40z" fill="#33192a"/>
+      <g fill="#33192a" stroke="#58324b" stroke-width="1.6">
+        <ellipse cx="66" cy="130" rx="9.5" ry="7.5"/>
+        <ellipse cx="64" cy="142" rx="9" ry="7.2"/>
+        <ellipse cx="62.5" cy="154" rx="8.5" ry="6.8"/>
+        <ellipse cx="61.5" cy="165" rx="8" ry="6.4"/>
+      </g>
+      <path d="M57 175q4 13 8 0z" fill="#33192a"/>
+      <path d="M61 173l-11-6v12zM61 173l11-6v12z" fill="#e23d78"/>
+      <circle cx="61" cy="173" r="3.4" fill="#c2185b"/>
+      <g fill="#ffd1e1"><circle cx="126" cy="46" r="5.2"/><circle cx="131.7" cy="50.2" r="5.2"/><circle cx="129.5" cy="56.9" r="5.2"/><circle cx="122.5" cy="56.9" r="5.2"/><circle cx="120.3" cy="50.2" r="5.2"/></g>
+      <circle cx="126" cy="52" r="3.3" fill="#f2b544"/>
+      <g transform="rotate(-7 100 172)">
+        <rect x="68" y="134" width="64" height="80" rx="8" fill="#c9a7f2"/>
+        <rect x="74" y="142" width="52" height="66" rx="4" fill="#fff"/>
+        <rect x="88" y="129" width="24" height="11" rx="4" fill="#f2b544"/>
+        <rect x="80" y="149" width="10" height="10" rx="3" fill="#d6336c"/>
+        <rect x="80" y="162" width="10" height="10" rx="3" fill="#d6336c"/>
+        <rect x="80.8" y="175.8" width="8.4" height="8.4" rx="2.6" fill="#fff" stroke="#ff7aa5" stroke-width="1.6"/>
+        <rect class="m-yay" x="80" y="175" width="10" height="10" rx="3" fill="#d6336c"/>
+        <path d="M82.4 154l2.2 2.2 3.4-4M82.4 167l2.2 2.2 3.4-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="m-yay" d="M82.4 180l2.2 2.2 3.4-4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect x="95" y="152.2" width="24" height="3.6" rx="1.8" fill="#f3c2d4"/>
+        <rect x="95" y="165.2" width="19" height="3.6" rx="1.8" fill="#f3c2d4"/>
+        <rect x="95" y="178.2" width="22" height="3.6" rx="1.8" fill="#f3c2d4"/>
+      </g>
+      <ellipse cx="70" cy="171" rx="7" ry="8.5" fill="#efbd94"/>
+      <ellipse cx="131" cy="164" rx="7" ry="8.5" fill="#efbd94"/>
+    </g>
+    <circle cx="100" cy="100" r="92" fill="none" stroke="#fff" stroke-width="5"/>
+    <circle cx="100" cy="100" r="99" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" stroke-dasharray="0.1 7.6" stroke-linecap="round"/>
+    <use href="#tw" x="166" y="-6" width="26" height="26" fill="#f2b544"/>
+    <use href="#ht" x="-8" y="150" width="24" height="24" fill="#e23d78"/>
+    <g class="m-yay">
+      <use href="#tw" x="-6" y="8" width="22" height="22" fill="#f2b544"/>
+      <use href="#tw" x="182" y="140" width="18" height="18" fill="#f2b544"/>
+      <use href="#ht" x="178" y="70" width="20" height="20" fill="#ff7aa5"/>
+    </g>
+  </svg>
+  <div class="prog">
+    <div class="rings" id="rings"></div>
+    <p class="count f" id="rc">0 of 5 documents ready</p>
+  </div>
+  <p class="status" id="st" data-m="loading" role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ht"/></svg><span id="stx">Loading your saved ticks…</span></p>
+</header>
+
+<main id="list"></main>
+
+<footer class="foot">
+  <button class="btn" id="reset" type="button">Clear all ticks</button>
+  <button class="btn" id="undo" type="button" hidden>Undo</button>
+<button class="btn" id="install" type="button" hidden>Add to home screen</button>
+  <p class="inst" id="ioshint" hidden>On iPhone: tap the Share button, then “Add to Home Screen”.</p>
+</footer>
+</div>
+
+<script>
+{
+const DOCS=[
+  {id:'attest',name:'Attestation form',who:'You sign this one',icon:'i-form',sign:'Signed by me',note:'Note (optional)'},
+  {id:'identity',name:'Identity certificate',who:'Gazetted officer',icon:'i-id',sign:'Signed, with seal',note:"Officer's name (optional)"},
+  {id:'medical',name:'Medical certificate',who:'Medical officer (gazetted)',icon:'i-med',sign:'Signed, with seal',note:"Doctor's name (optional)"},
+  {id:'conduct1',name:'Conduct certificate 1',who:'Respectable person',icon:'i-star',sign:'Signed, with seal',note:"Person's name (optional)"},
+  {id:'conduct2',name:'Conduct certificate 2',who:'Respectable person',icon:'i-star',sign:'Signed, with seal',note:"Person's name (optional)"}
+];
+const KEYS=['filled','signed','copy'];
+const LABEL={filled:'Filled in',copy:'Photocopy taken'};
+const LS='pink-doc-checklist-v1';
+const CIRC=2*Math.PI*20;
+const MSG={loading:'Loading your saved ticks…',saving:'Saving…',saved:'Saved to your account',local:'Saved on this device',none:"Ticks can't be saved in this view",slow:"Can't reach your saved ticks right now",err:"Couldn't save that. Tick again to retry"};
+const reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const $=id=>document.getElementById(id);
+const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.3 4.3L19 7"/></svg>';
+const list=$('list'),rings=$('rings'),dots=$('dots'),hero=$('hero'),st=$('st'),stx=$('stx');
+
+list.innerHTML=DOCS.map(d=>`<section class="card" id="c-${d.id}" aria-labelledby="h-${d.id}">
+<div class="tab">${d.who}</div>
+<div class="hd"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#${d.icon}"/></svg></span><h2 id="h-${d.id}">${d.name}</h2></div>
+<div class="steps">${KEYS.map(k=>`<label class="step"><input type="checkbox" id="${d.id}-${k}" data-d="${d.id}" data-k="${k}"><span class="box">${TICK}</span><span>${k==='signed'?d.sign:LABEL[k]}</span></label>`).join('')}</div>
+<div class="ready"><label class="step auto"><input type="checkbox" id="${d.id}-ready" disabled><span class="box">${TICK}</span><span><span class="f t1">Document ready</span><span class="t2" id="${d.id}-hint">Ticks itself after all 3</span></span></label>
+<div class="seal" aria-hidden="true"><svg class="ph" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28"/><text x="32" y="38" text-anchor="middle" id="${d.id}-n">0/3</text></svg><svg class="gs" viewBox="0 0 64 64"><use href="#seal"/></svg></div></div>
+<div class="note"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pen"/></svg><input type="text" id="${d.id}-note" data-d="${d.id}" placeholder="${d.note}" maxlength="80" autocomplete="off" aria-label="${d.name}: ${d.note}"></div>
+</section>`).join('');
+rings.innerHTML=DOCS.map(d=>`<button class="sl" type="button" data-go="${d.id}" aria-label="${d.name}"><svg class="e" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="20"/><circle class="arc" cx="23" cy="23" r="20" transform="rotate(-90 23 23)" style="opacity:0"/><svg class="ic" x="12" y="12" width="22" height="22" viewBox="0 0 24 24"><use href="#${d.icon}"/></svg></svg><svg class="g" viewBox="0 0 64 64" aria-hidden="true"><use href="#sealmini"/></svg></button>`).join('');
+dots.innerHTML=DOCS.map(()=>'<i></i>').join('');
+const slots=[...rings.children],dotEls=[...dots.children];
+
+const blank=()=>{const s={};DOCS.forEach(d=>{s[d.id]={filled:false,signed:false,copy:false,note:''}});return s};
+const norm=src=>{const s=blank();if(src&&typeof src==='object'){DOCS.forEach(d=>{const v=src[d.id];if(v&&typeof v==='object'){KEYS.forEach(k=>{s[d.id][k]=v[k]===true});s[d.id].note=typeof v.note==='string'?v.note.slice(0,80):''}})}return s};
+const merge=(a,b)=>{const s=blank();DOCS.forEach(d=>{KEYS.forEach(k=>{s[d.id][k]=a[d.id][k]||b[d.id][k]});s[d.id].note=b[d.id].note||a[d.id].note});return s};
+const readLocal=()=>{try{const t=localStorage.getItem(LS);return t?norm(JSON.parse(t).docs):null}catch(e){return null}};
+const writeLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({docs:state}));return true}catch(e){return false}};
+
+let state=readLocal()||blank(),ref=null,mode='loading',synced=false,saving=false,dirty=false,saveT=0,loadT=0,prevReady=0,undoState=null,undoT=0,armed=false,armT=0;
+let lsOK=false;try{localStorage.setItem(LS+'-probe','1');localStorage.removeItem(LS+'-probe');lsOK=true}catch(e){}
+
+function status(m){mode=m;st.dataset.m=m;stx.textContent=MSG[m]}
+
+function paint(fromUser){
+  let rc=0;
+  DOCS.forEach((d,i)=>{
+    const v=state[d.id],n=KEYS.filter(k=>v[k]).length,ok=n===3,card=$('c-'+d.id),was=card.classList.contains('done');
+    if(ok)rc++;
+    KEYS.forEach(k=>{const el=$(d.id+'-'+k);el.checked=v[k];el.parentNode.classList.toggle('on',v[k])});
+    card.classList.toggle('done',ok);
+    if(!ok)card.classList.remove('stamp');
+    $(d.id+'-ready').checked=ok;
+    $(d.id+'-n').textContent=n+'/3';
+    $(d.id+'-hint').textContent=ok?'All 3 steps done':'Ticks itself after all 3';
+    if(fromUser&&ok&&!was&&!reduce){card.classList.remove('stamp');void card.offsetWidth;card.classList.add('stamp')}
+    const note=$(d.id+'-note');if(document.activeElement!==note&&note.value!==v.note)note.value=v.note;
+    const s=slots[i],arc=s.querySelector('.arc');
+    s.classList.toggle('ok',ok);arc.style.opacity=n?1:0;arc.style.strokeDasharray=(CIRC*n/3)+' '+CIRC;
+    s.setAttribute('aria-label',d.name+(ok?', ready':', '+n+' of 3 steps done'));
+    dotEls[i].classList.toggle('ok',ok);
+  });
+  $('rc').textContent=rc===5?'All 5 documents ready!':rc+' of 5 documents ready';
+  $('mt').textContent=rc+' of 5 ready';
+  $('sub').textContent=rc===5?'Everything is filled, signed and copied. Well done!':'Three ticks and each paper stamps itself ready.';
+  hero.classList.toggle('alldone',rc===5);
+  if(fromUser&&rc===5&&prevReady<5)party();
+  prevReady=rc;
+}
+
+function party(){
+  if(reduce)return;
+  const box=document.createElement('div'),cols=['#f2b544','#ff7aa5','#ffd673','#c9a7f2','#e23d78'];
+  let seed=11;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+  box.className='party';
+  for(let i=0;i<34;i++){
+    const h=document.createElement('i'),sz=10+r()*14;
+    h.style.cssText=`left:${r()*100}%;width:${sz}px;height:${sz}px;color:${cols[i%5]};animation-delay:${r()*.45}s;--dx:${Math.round(r()*140-70)}px;--rot:${Math.round(r()*400-200)}deg`;
+    h.innerHTML='<svg viewBox="0 0 24 24"><use href="#'+(i%4===3?'tw':'st5')+'"/></svg>';
+    box.appendChild(h);
+  }
+  document.body.appendChild(box);
+  setTimeout(()=>box.remove(),3000);
+}
+
+function save(delay){
+  writeLocal();
+  dirty=true;
+  if(!ref){if(mode==='loading')return;dirty=false;status(lsOK?'local':'none');return}
+  if(!synced&&mode==='loading')return;
+  status('saving');clearTimeout(saveT);saveT=setTimeout(flush,delay);
+}
+function fallback(){ref=null;dirty=false;clearTimeout(loadT);status(lsOK?'local':'none')}
+async function flush(){
+  if(saving||!dirty||!ref)return;
+  saving=true;dirty=false;
+  const body={v:1,docs:JSON.parse(JSON.stringify(state))};
+  let ok=false,code='';
+  for(let a=0;a<2&&!ok;a++){
+    try{await ref.set(body);ok=true}
+    catch(e){code=(e&&e.code)||'unavailable';if(code!=='unavailable'||a)break;await new Promise(res=>setTimeout(res,500+Math.random()*900))}
+  }
+  saving=false;
+  if(ok){if(!dirty)status('saved')}
+  else if(code==='invalid_argument'||code==='revoked'||code==='not_granted'||String(code).indexOf('capability')===0){fallback();return}
+  else status('err');
+  if(dirty&&ref)flush();
+}
+function onSnap(snap){
+  const md=snap.metadata||{},body=snap.exists?snap.data():null,server=body&&body.docs?norm(body.docs):null;
+  if(md.hasPendingWrites)return;
+  if(md.fromCache){if(!synced&&!dirty&&server){state=server;paint(false)}return}
+  clearTimeout(loadT);
+  if(!synced){synced=true;if(dirty){if(server)state=merge(server,state);writeLocal();paint(false);status('saving');flush();return}}
+  if(saving||dirty)return;
+  if(server){state=server;writeLocal();paint(false)}
+  status('saved');
+}
+function onErr(e){
+  clearTimeout(loadT);
+  const c=e&&e.code;
+  if(c==='invalid_argument'||c==='revoked'||c==='not_granted'||String(c).indexOf('capability')===0){fallback();return}
+  status('slow');
+}
+async function connect(){
+  let cl=window.claude;
+  for(let i=0;i<30&&!(cl&&typeof cl.use==='function');i++){await new Promise(res=>setTimeout(res,100));cl=window.claude}
+  if(!(cl&&typeof cl.use==='function'))return fallback();
+  let db=null,id=null;
+  try{db=await cl.use('db')}catch(e){}
+  if(!db)return fallback();
+  try{const u=await cl.use('user');id=u?await u.id():null}catch(e){}
+  if(!id)return fallback();
+  try{ref=db.doc('data/users/'+id+'/checklist')}catch(e){return fallback()}
+  loadT=setTimeout(()=>{if(!synced){status('slow');if(dirty)flush()}},10000);
+  try{ref.onSnapshot(onSnap,onErr)}catch(e){onErr(e)}
+}
+
+list.addEventListener('change',e=>{
+  const t=e.target;if(!t.dataset||!t.dataset.k)return;
+  state[t.dataset.d][t.dataset.k]=t.checked;paint(true);save(350);
+});
+list.addEventListener('input',e=>{
+  const t=e.target;if(t.type!=='text'||!t.dataset.d)return;
+  state[t.dataset.d].note=t.value.slice(0,80);save(1000);
+});
+list.addEventListener('focusout',e=>{if(e.target.type==='text'&&dirty&&ref&&synced){clearTimeout(saveT);flush()}});
+rings.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)$('c-'+b.dataset.go).scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})});
+
+const resetBtn=$('reset'),undoBtn=$('undo');
+function disarm(){armed=false;clearTimeout(armT);resetBtn.textContent='Clear all ticks';resetBtn.classList.remove('arm')}
+resetBtn.addEventListener('click',()=>{
+  if(!armed){armed=true;resetBtn.textContent='Tap again to clear everything';resetBtn.classList.add('arm');armT=setTimeout(disarm,4000);return}
+  disarm();undoState=JSON.parse(JSON.stringify(state));state=blank();paint(false);save(150);
+  undoBtn.hidden=false;clearTimeout(undoT);undoT=setTimeout(()=>{undoBtn.hidden=true},9000);
+});
+undoBtn.addEventListener('click',()=>{
+  if(!undoState)return;state=norm(undoState);undoState=null;undoBtn.hidden=true;paint(false);save(150);
+});
+
+if('IntersectionObserver' in window){const miniObs=new IntersectionObserver(es=>{$('mini').classList.toggle('on',!es[0].isIntersecting)});miniObs.observe(rings)}
+
+paint(false);
+fallback();
+}
+</script>
+<script>
+{
+if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+const ib=document.getElementById('install'),hint=document.getElementById('ioshint');
+const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)ib.hidden=false});
+ib.addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;ib.hidden=true});
+addEventListener('appinstalled',()=>{ib.hidden=true});
+if(!standalone&&/iphone|ipad|ipod/i.test(navigator.userAgent))hint.hidden=false;
+}
+</script>
+</body>
+</html>

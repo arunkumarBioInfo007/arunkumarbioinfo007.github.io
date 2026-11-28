@@ -1,0 +1,29 @@
+{
+  "id": "certs.html",
+  "name": "Certificates & IDs Checklist",
+  "short_name": "My Certs",
+  "description": "Sea checklist for certificates, marksheets and ID papers.",
+  "start_url": "certs.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eafafd",
+  "theme_color": "#a8eef7",
+  "icons": [
+    {
+      "src": "certs-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "certs-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "certs-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
